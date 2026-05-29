@@ -22,7 +22,7 @@ The G.One Admin Dashboard is a separate Flutter application for administrators t
 
 Citizen App (Flutter)
 
-🔗 https://appetize.io/app/b_kzda4v4gp5lws7xesndomvbljm
+🔗 https://appetize.io/app/b_tmudra5u7uhtscvsgzt7y3mesq
 
 Admin Dashboard
 
