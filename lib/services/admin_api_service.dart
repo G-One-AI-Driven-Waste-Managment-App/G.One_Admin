@@ -4,16 +4,17 @@ import 'package:http/http.dart' as http;
 class AdminApiService {
   // Change this to your backend URL
   // Running Flutter Web locally: use http://localhost:8080/api
- static const String baseUrl = 'http://localhost:8080/api';
+  static const String baseUrl =
+      'https://gonebackend-production.up.railway.app/api';
 
   static String? _token;
   static String? get token => _token;
   static bool get isLoggedIn => _token != null;
 
   static Map<String, String> get _headers => {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer $_token',
-  };
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $_token',
+      };
 
   static const Map<String, String> _publicHeaders = {
     'Content-Type': 'application/json',
@@ -42,16 +43,16 @@ class AdminApiService {
 
   // ── STATS ─────────────────────────────────────────────
   static Future<Map<String, dynamic>> getStats() async {
-    final r = await http.get(
-        Uri.parse('$baseUrl/admin/stats'), headers: _headers);
+    final r =
+        await http.get(Uri.parse('$baseUrl/admin/stats'), headers: _headers);
     if (r.statusCode == 200) return jsonDecode(r.body);
     throw Exception('Failed to load stats');
   }
 
   // ── USERS ─────────────────────────────────────────────
   static Future<List<dynamic>> getUsers() async {
-    final r = await http.get(
-        Uri.parse('$baseUrl/admin/users'), headers: _headers);
+    final r =
+        await http.get(Uri.parse('$baseUrl/admin/users'), headers: _headers);
     if (r.statusCode == 200) return jsonDecode(r.body);
     throw Exception('Failed to load users');
   }
@@ -65,8 +66,8 @@ class AdminApiService {
   }
 
   static Future<void> deleteUser(String userId) async {
-    await http.delete(
-        Uri.parse('$baseUrl/admin/users/$userId'), headers: _headers);
+    await http.delete(Uri.parse('$baseUrl/admin/users/$userId'),
+        headers: _headers);
   }
 
   // ── REPORTS ───────────────────────────────────────────
@@ -79,8 +80,7 @@ class AdminApiService {
     throw Exception('Failed to load reports');
   }
 
-  static Future<void> assignReport(
-      String reportId, String centerName) async {
+  static Future<void> assignReport(String reportId, String centerName) async {
     await http.patch(
       Uri.parse('$baseUrl/admin/reports/$reportId/assign'),
       headers: _headers,
@@ -89,14 +89,13 @@ class AdminApiService {
   }
 
   static Future<void> resolveReport(String reportId) async {
-    await http.patch(
-        Uri.parse('$baseUrl/admin/reports/$reportId/resolve'),
+    await http.patch(Uri.parse('$baseUrl/admin/reports/$reportId/resolve'),
         headers: _headers);
   }
 
   static Future<void> deleteReport(String reportId) async {
-    await http.delete(
-        Uri.parse('$baseUrl/admin/reports/$reportId'), headers: _headers);
+    await http.delete(Uri.parse('$baseUrl/admin/reports/$reportId'),
+        headers: _headers);
   }
 
   // ── PICKUPS ───────────────────────────────────────────
@@ -109,8 +108,7 @@ class AdminApiService {
     throw Exception('Failed to load pickups');
   }
 
-  static Future<void> updatePickupStatus(
-      String pickupId, String status) async {
+  static Future<void> updatePickupStatus(String pickupId, String status) async {
     await http.patch(
       Uri.parse('$baseUrl/admin/pickups/$pickupId/status'),
       headers: _headers,
@@ -120,8 +118,8 @@ class AdminApiService {
 
   // ── CENTERS ───────────────────────────────────────────
   static Future<List<dynamic>> getCenters() async {
-    final r = await http.get(
-        Uri.parse('$baseUrl/admin/centers'), headers: _headers);
+    final r =
+        await http.get(Uri.parse('$baseUrl/admin/centers'), headers: _headers);
     if (r.statusCode == 200) return jsonDecode(r.body);
     throw Exception('Failed to load centers');
   }
@@ -134,8 +132,7 @@ class AdminApiService {
     );
   }
 
-  static Future<void> updateCenter(
-      String id, Map<String, dynamic> data) async {
+  static Future<void> updateCenter(String id, Map<String, dynamic> data) async {
     await http.patch(
       Uri.parse('$baseUrl/admin/centers/$id'),
       headers: _headers,
@@ -144,7 +141,7 @@ class AdminApiService {
   }
 
   static Future<void> deleteCenter(String id) async {
-    await http.delete(
-        Uri.parse('$baseUrl/admin/centers/$id'), headers: _headers);
+    await http.delete(Uri.parse('$baseUrl/admin/centers/$id'),
+        headers: _headers);
   }
 }
