@@ -91,31 +91,6 @@ lib/
 
 ---
 
-## 🚀 Running Locally
-
-**Prerequisites:** Flutter SDK, Android Studio or VS Code
-
-```bash
-# Clone the repo
-git clone https://github.com/GOne-App/gone-admin
-cd gone-admin
-
-# Install dependencies
-flutter pub get
-
-# Update baseUrl in lib/services/admin_api_service.dart
-# Android emulator:  http://10.0.2.2:8080/api
-# Physical device:   http://<YOUR_PC_IP>:8080/api
-# Web/Chrome:        http://localhost:8080/api
-
-# Run
-flutter run
-```
-
-> Make sure the [backend](../gone-backend) is running before starting the dashboard.
-
----
-
 ## 🔗 Related Repositories
 
 - [gone-backend](../gone-backend) — Spring Boot REST API
